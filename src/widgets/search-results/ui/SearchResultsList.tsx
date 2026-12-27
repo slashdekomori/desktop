@@ -150,6 +150,7 @@ export const SearchResultsList = memo(function SearchResultsList({
                   duration={durationStr}
                   durationMs={durationMs}
                   searchType={it._type}
+                  album={it.album}
                   showSource={it._type === "track"}
                   totalTracks={trackCount}
                   onPlay={

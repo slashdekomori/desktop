@@ -260,6 +260,7 @@ const QueueList = memo(function QueueList({
               artistId={item.artistId}
               artistList={item.artistList}
               explicit={item.explicit}
+              album={item.album}
               durationMs={item.durationMs}
               coverUrl={
                 item.coverUrl ??
@@ -314,6 +315,7 @@ const QueueList = memo(function QueueList({
             artistId={draggedItem.artistId}
             artistList={draggedItem.artistList}
             explicit={draggedItem.explicit}
+            album={draggedItem.album}
             durationMs={draggedItem.durationMs}
             coverUrl={
               draggedItem.coverUrl ??

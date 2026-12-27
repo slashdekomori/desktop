@@ -166,6 +166,7 @@ function MiniPlayer({
     artistList: currentTrack?.artistList,
     coverUrl: currentTrack?.coverUrl ?? "",
     durationMs: currentTrack?.durationMs,
+    album: currentTrack?.album,
   });
   const [statsOpen, setStatsOpen] = useState(false);
   const trackMenuItems = useMemo(

@@ -66,6 +66,7 @@ const PlaylistTrackItem = memo(function TrackItem({
         }
         durationMs={track.durationMs}
         explicit={track.explicit}
+        album={track.album}
         onPlay={handlePlay}
       />
     </div>

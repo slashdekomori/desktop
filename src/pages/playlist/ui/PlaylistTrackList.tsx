@@ -200,6 +200,7 @@ export function PlaylistTrackList({
             }
             durationMs={draggedItem.durationMs}
             explicit={draggedItem.explicit}
+            album={draggedItem.album}
             className="bg-transparent"
           />
         </FloatingDragCard>

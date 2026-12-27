@@ -33,6 +33,7 @@ export interface SongCardWithMenuProps {
   playlistId?: string;
   playlistItemId?: string;
   playlistTitle?: string;
+  album?: { id?: string; title?: string };
   onNavigate?: () => void;
   compact?: boolean;
   icon?: React.ReactNode;
@@ -70,6 +71,7 @@ function SongCardWithMenu({
   playlistId,
   playlistItemId,
   playlistTitle,
+  album,
   onNavigate,
   compact,
   icon,
@@ -110,6 +112,7 @@ function SongCardWithMenu({
     playlistId,
     playlistItemId,
     playlistTitle,
+    album,
     onRemoveFromQueue,
     onRemoveFromDevice,
   });

@@ -309,6 +309,7 @@ function ArtistContent() {
         durationMs={track.durationMs}
         subtitle={trackSubtitle(track)}
         explicit={track.explicit}
+        album={track.album}
         onPlay={() =>
           playerEngine.playTrack(track, data.tracks, data.title, data.coverUrl)
         }

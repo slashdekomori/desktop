@@ -574,6 +574,7 @@ function CollectionContent() {
                           }
                           durationMs={track.durationMs}
                           explicit={track.explicit}
+                          album={track.album}
                           unavailable={track.unavailable}
                           unavailableReason={track.unavailableReason}
                           hideArtists={
