@@ -130,6 +130,18 @@ describe("useSongMenuItems", () => {
     expect(getResult().some((entry) => entry.id === "go-to-album")).toBe(false);
   });
 
+  it("hides go-to-album for synthetic SoundCloud album ids", () => {
+    const getResult = renderHookHelper({
+      id: "sc:123",
+      title: "Song",
+      artists: "Artist",
+      coverUrl: "",
+      album: { id: "sc_rel_123", title: "Release" },
+    });
+
+    expect(getResult().some((entry) => entry.id === "go-to-album")).toBe(false);
+  });
+
   it("includes share item for a standard track and opens the share window", async () => {
     const getResult = renderHookHelper({
       id: "track-123",
