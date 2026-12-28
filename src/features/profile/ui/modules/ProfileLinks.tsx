@@ -85,6 +85,7 @@ export function useTrackContextMenu(track: ProfileTrack) {
     artistList: playable?.artistList,
     coverUrl: playable?.coverUrl ?? track.coverUrl ?? "",
     durationMs: playable?.durationMs,
+    album: playable?.album,
     searchType: "track",
   });
   const [position, setPosition] = useState<{ x: number; y: number } | null>(

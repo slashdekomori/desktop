@@ -581,6 +581,7 @@ function CollectionContent() {
                           }
                           durationMs={track.durationMs}
                           explicit={track.explicit}
+                          album={track.album}
                           showSaveState
                           unavailable={track.unavailable}
                           unavailableReason={track.unavailableReason}

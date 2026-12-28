@@ -10,11 +10,13 @@ import {
   LuEraser,
   LuEyeOff,
   LuUserX,
+  LuDiscAlbum,
 } from "react-icons/lu";
 import { ShareForwardLine } from "@mingcute/react";
 import type { DropdownMenuItem } from "@/shared/ui/DropdownMenu";
 import type { HiddenKind } from "@/shared/api";
 import type { TrackArtist } from "@/shared/types";
+import { useStableNavigate } from "@/shared/hooks/useStableNavigate";
 import { playerEngine } from "../engine/playerEngine";
 import {
   usePlaylistsList,
@@ -60,6 +62,7 @@ export interface SongMenuContext {
   playlistId?: string;
   playlistItemId?: string;
   playlistTitle?: string;
+  album?: { id?: string; title?: string };
   /** play queue rows: adds "Remove from queue" (the queue animates the row out) */
   onRemoveFromQueue?: () => void;
   onRemoveFromDevice?: () => void;
@@ -81,10 +84,12 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
     playlistId,
     playlistItemId,
     playlistTitle,
+    album,
     onRemoveFromQueue,
     onRemoveFromDevice,
   } = ctx;
 
+  const navigate = useStableNavigate();
   const { data: playlistsData } = usePlaylistsList();
 
   const toggleLike = useToggleTrackLike();
@@ -225,6 +230,28 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
 
   const buildMenu = useCallback((): DropdownMenuItem[] => {
     const isTrack = searchType === "track" || !searchType;
+    const albumId =
+      album?.id && !album.id.startsWith("sc_rel_") ? album.id : undefined;
+    const goToAlbumItem: DropdownMenuItem | null =
+      isTrack && id && albumId && !isLocalTrackId(id)
+        ? {
+            id: "go-to-album",
+            label: t("common.go_to_album"),
+            icon: <LuDiscAlbum size={15} />,
+            onClick: () => {
+              navigate(
+                `/collection?type=album&id=${encodeURIComponent(albumId)}`,
+                {
+                  collectionPreview: {
+                    title: album?.title ?? title,
+                    coverUrl,
+                    subtitle: artists,
+                  },
+                },
+              );
+            },
+          }
+        : null;
 
     if (isTrack) {
       if (playlistId) {
@@ -317,6 +344,7 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
               });
             },
           },
+          ...(goToAlbumItem ? [goToAlbumItem] : []),
           {
             id: "share",
             label: t("common.share"),
@@ -434,6 +462,7 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
             });
           },
         },
+        ...(goToAlbumItem ? [goToAlbumItem] : []),
         {
           id: "share",
           label: t("common.share"),
@@ -493,12 +522,14 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
     playlistId,
     playlistItemId,
     playlistTitle,
+    album,
     onRemoveFromQueue,
     liked,
     handleLike,
     handleShare,
     hideItems,
     playlistsData,
+    navigate,
     t,
   ]);
 

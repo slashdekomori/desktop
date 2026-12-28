@@ -107,6 +107,7 @@ export const SearchHistoryList = memo(function SearchHistoryList({
               duration={item.duration}
               durationMs={item.durationMs}
               searchType={item.type === "profile" ? undefined : item.type}
+              album={data?.album}
               totalTracks={data?.totalTracks ?? data?.total_tracks}
               onPlay={
                 item.type === "track"

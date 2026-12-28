@@ -11,6 +11,11 @@ import type { DropdownMenuItem } from "@/shared/ui/DropdownMenu";
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
+const navigateMock = vi.hoisted(() => vi.fn());
+vi.mock("@/shared/hooks/useStableNavigate", () => ({
+  useStableNavigate: () => navigateMock,
+}));
+
 vi.mock("@/features/library", () => ({
   usePlaylistsList: () => ({ data: { playlists: [] } }),
   useToggleTrackLike: () => vi.fn(),
@@ -34,6 +39,7 @@ vi.mock("@/languages", () => ({
         "common.like": "Like",
         "common.unlike": "Unlike",
         "common.add_to_playlist": "Add to playlist",
+        "common.go_to_album": "Go to album",
         "common.remove_from_playlist": "Remove from playlist",
         "common.add_to_library": "Add to library",
         "common.share": "Share",
@@ -83,6 +89,58 @@ describe("useSongMenuItems", () => {
     });
     return () => result;
   }
+
+  it("includes go-to-album when the track album is known and navigates to it", () => {
+    const getResult = renderHookHelper({
+      id: "track-123",
+      title: "Song",
+      artists: "Artist",
+      coverUrl: "https://covers.tryliner.fun/test.jpg",
+      album: { id: "album-1", title: "Album" },
+    });
+
+    const item = getResult().find((entry) => entry.id === "go-to-album");
+    expect(item?.label).toBe("Go to album");
+
+    act(() => {
+      item?.onClick?.();
+    });
+
+    expect(navigateMock).toHaveBeenCalledWith(
+      "/collection?type=album&id=album-1",
+      {
+        collectionPreview: {
+          title: "Album",
+          coverUrl: "https://covers.tryliner.fun/test.jpg",
+          subtitle: "Artist",
+        },
+      },
+    );
+  });
+
+  it("hides go-to-album when the track has no album id", () => {
+    const getResult = renderHookHelper({
+      id: "track-124",
+      title: "Song",
+      artists: "Artist",
+      coverUrl: "",
+      album: { title: "Album without an id" },
+    });
+
+    expect(getResult().some((entry) => entry.id === "go-to-album")).toBe(false);
+  });
+
+  it("hides go-to-album for synthetic SoundCloud album ids", () => {
+    const getResult = renderHookHelper({
+      id: "sc:123",
+      title: "Song",
+      artists: "Artist",
+      coverUrl: "",
+      album: { id: "sc_rel_123", title: "Release" },
+    });
+
+    expect(getResult().some((entry) => entry.id === "go-to-album")).toBe(false);
+  });
 
   it("includes share item for a standard track and copies track link to clipboard", async () => {
     const getResult = renderHookHelper({

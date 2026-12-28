@@ -47,6 +47,7 @@ const CachedTrackRow = memo(function CachedTrackRow({
         duration={formatTrackDuration(track.durationMs)}
         durationMs={track.durationMs}
         highlight={highlight}
+        album={track.album}
         onPlay={play}
       />
     </div>

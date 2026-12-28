@@ -143,6 +143,7 @@ const TrackItem = memo(function TrackItem({
         }
         durationMs={track.durationMs}
         explicit={track.explicit}
+        album={track.album}
         onPlay={handlePlay}
       />
     </div>
@@ -1201,6 +1202,7 @@ function LibraryPlaylistContent() {
                       }
                       durationMs={draggedItem.durationMs}
                       explicit={draggedItem.explicit}
+                      album={draggedItem.album}
                       className="bg-transparent"
                     />
                   </FloatingDragCard>

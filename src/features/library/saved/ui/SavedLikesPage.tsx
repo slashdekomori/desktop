@@ -74,6 +74,7 @@ const SavedTrackRow = memo(function SavedTrackRow({
         duration={formatTrackDuration(track.durationMs)}
         durationMs={track.durationMs}
         highlight={highlight}
+        album={track.album}
         onPlay={play}
       />
     </div>
