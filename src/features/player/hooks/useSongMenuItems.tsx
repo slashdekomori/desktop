@@ -229,6 +229,8 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
     const isTrack = searchType === "track" || !searchType;
     const albumId =
       album?.id && !album.id.startsWith("sc_rel_") ? album.id : undefined;
+    const albumRef =
+      album?.id && album.title ? { id: album.id, title: album.title } : null;
     const goToAlbumItem: DropdownMenuItem | null =
       isTrack && id && albumId && !isLocalTrackId(id)
         ? {
@@ -268,6 +270,7 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
                 coverUrl,
                 durationMs: durationMs ?? 0,
                 playCount: 0,
+                ...(albumRef ? { album: albumRef } : {}),
               });
             },
           },
@@ -286,6 +289,7 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
                 coverUrl,
                 durationMs: durationMs ?? 0,
                 playCount: 0,
+                ...(albumRef ? { album: albumRef } : {}),
               });
             },
           },
@@ -304,6 +308,7 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
                 coverUrl,
                 durationMs: durationMs ?? 0,
                 playCount: 0,
+                ...(albumRef ? { album: albumRef } : {}),
               });
               showToast(t("common.added_to_queue"), "checkmark", {
                 description: artists ? `${title} — ${artists}` : title,
@@ -386,6 +391,7 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
               coverUrl,
               durationMs: durationMs ?? 0,
               playCount: 0,
+              ...(albumRef ? { album: albumRef } : {}),
             });
           },
         },
@@ -404,6 +410,7 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
               coverUrl,
               durationMs: durationMs ?? 0,
               playCount: 0,
+              ...(albumRef ? { album: albumRef } : {}),
             });
           },
         },
@@ -422,6 +429,7 @@ export function useSongMenuItems(ctx: SongMenuContext): DropdownMenuItem[] {
               coverUrl,
               durationMs: durationMs ?? 0,
               playCount: 0,
+              ...(albumRef ? { album: albumRef } : {}),
             });
             showToast(t("common.added_to_queue"), "checkmark", {
               description: artists ? `${title} — ${artists}` : title,

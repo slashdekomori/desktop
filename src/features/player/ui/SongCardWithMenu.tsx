@@ -131,6 +131,8 @@ function SongCardWithMenu({
 
   const handleDoubleClick = useCallback(() => {
     if (!id) return;
+    const albumRef =
+      album?.id && album.title ? { id: album.id, title: album.title } : null;
     runTrackDoubleClick(
       trackDoubleClickBehavior,
       {
@@ -142,6 +144,7 @@ function SongCardWithMenu({
         coverUrl,
         durationMs: resolvedDurationMs,
         playCount: 0,
+        ...(albumRef ? { album: albumRef } : {}),
       },
       onPlay,
       toast,
@@ -155,6 +158,7 @@ function SongCardWithMenu({
     artistId,
     artistList,
     coverUrl,
+    album,
     resolvedDurationMs,
     onPlay,
     toast,

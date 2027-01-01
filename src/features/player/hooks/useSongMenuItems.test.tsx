@@ -142,6 +142,37 @@ describe("useSongMenuItems", () => {
     expect(getResult().some((entry) => entry.id === "go-to-album")).toBe(false);
   });
 
+  it("keeps the album on tracks it queues, plays next or starts a station with", () => {
+    const actions = {
+      "start-radio": vi
+        .spyOn(playerEngine, "startRadioStation")
+        .mockResolvedValue(undefined),
+      "play-next": vi
+        .spyOn(playerEngine, "playNext")
+        .mockReturnValue(undefined),
+      "add-to-queue": vi
+        .spyOn(playerEngine, "addToQueue")
+        .mockReturnValue(undefined),
+    };
+    const items = renderHookHelper({
+      id: "track-123",
+      title: "Song",
+      artists: "Artist",
+      coverUrl: "",
+      album: { id: "MPREb_album", title: "Album" },
+    })();
+
+    for (const [id, action] of Object.entries(actions)) {
+      act(() => items.find((item) => item.id === id)?.onClick?.());
+      expect(action).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          id: "track-123",
+          album: { id: "MPREb_album", title: "Album" },
+        }),
+      );
+    }
+  });
+
   it("includes share item for a standard track and opens the share window", async () => {
     const getResult = renderHookHelper({
       id: "track-123",
